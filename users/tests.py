@@ -304,3 +304,93 @@ class UserAuthenticationAndSecurityTestCase(TestCase):
         for key, val in me_resp.data.items():
             self.assertNotIn('pbkdf2', str(val))
 
+    def test_registro_usuario_publico_exitoso(self):
+        """Verifica registro público en /api/auth/register/ devolviendo 201 Created."""
+        response = self.client.post(
+            '/api/auth/register/',
+            {
+                'email': 'nuevo_registro@tienda.com',
+                'password': 'PasswordSegura2026!',
+                'first_name': 'Juan',
+                'last_name': 'Perez',
+                'telefono': '5551239876',
+            },
+            format='json'
+        )
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertIn('message', response.data)
+        self.assertEqual(response.data['user']['email'], 'nuevo_registro@tienda.com')
+        self.assertNotIn('password', response.data['user'])
+
+        # Verificar que la cuenta no sea staff ni superusuario
+        user = User.objects.get(email='nuevo_registro@tienda.com')
+        self.assertFalse(user.is_staff)
+        self.assertFalse(user.is_superuser)
+        self.assertTrue(user.check_password('PasswordSegura2026!'))
+
+        # Verificar que pueda hacer login inmediatamente
+        auth_resp = self.client.post(
+            '/api/auth/token/',
+            {
+                'email': 'nuevo_registro@tienda.com',
+                'password': 'PasswordSegura2026!',
+            },
+            format='json'
+        )
+        self.assertEqual(auth_resp.status_code, status.HTTP_200_OK)
+        self.assertIn('access', auth_resp.data)
+
+    def test_registro_usuario_password_corta_rechazada(self):
+        """Verifica que el registro rechace contraseñas de menos de 8 caracteres."""
+        response = self.client.post(
+            '/api/auth/register/',
+            {
+                'email': 'corta@tienda.com',
+                'password': '123',
+            },
+            format='json'
+        )
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn('password', response.data)
+
+    def test_registro_usuario_email_duplicado_rechazado(self):
+        """Verifica que no se permita registrar un correo ya existente."""
+        response = self.client.post(
+            '/api/auth/register/',
+            {
+                'email': 'cliente@tienda.com',
+                'password': 'PasswordValida123!',
+            },
+            format='json'
+        )
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn('email', response.data)
+
+    def test_servicio_soap_consulta_pais(self):
+        """Verifica que el endpoint /api/soap/country/<code>/ responda datos estructurados en JSON."""
+        response = self.client.get('/api/soap/country/MX/')
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data['iso_code'], 'MX')
+        self.assertIn('name', response.data)
+        self.assertIn('capital', response.data)
+        self.assertIn('phone_code', response.data)
+        self.assertIn('currency', response.data)
+
+    def test_servicio_soap_listado_paises(self):
+        """Verifica que el endpoint /api/soap/countries/ responda un listado válido."""
+        response = self.client.get('/api/soap/countries/')
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIsInstance(response.data, list)
+        self.assertGreaterEqual(len(response.data), 1)
+
+    def test_cors_headers_configurados(self):
+        """Verifica que las cabeceras CORS permitan el origen del frontend (localhost:5173)."""
+        response = self.client.get(
+            '/api/soap/country/MX/',
+            HTTP_ORIGIN='http://localhost:5173'
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertTrue(
+            response.headers.get('Access-Control-Allow-Origin') in ['http://localhost:5173', '*']
+        )
+

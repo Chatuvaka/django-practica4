@@ -1,0 +1,221 @@
+/* ===== VARIABLES & BASE ===== */
+$primary-color: #0098d3;
+$primary-dark: #2a2a72;
+$secondary-color: #00b4d8;
+$font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: $font-family;
+  background-color: #f7f9fa;
+  color: #333;
+}
+
+/* ===== LOGIN & REGISTER PAGES ===== */
+.login-admin,
+.register-admin {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $primary-dark;
+  background-image: linear-gradient(315deg, #1e293b 0%, #0284c7 74%);
+  padding: 30px 15px;
+  box-sizing: border-box;
+
+  &__content {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 25px;
+
+      h1 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #0f172a;
+        margin: 10px 0 5px 0;
+      }
+
+      .subtitle {
+        color: #64748b;
+        font-size: 14px;
+        margin: 0;
+      }
+    }
+
+    .ui.form {
+      .field {
+        margin-bottom: 18px;
+
+        label {
+          font-weight: 600;
+          color: #334155;
+          margin-bottom: 6px;
+          display: block;
+        }
+      }
+    }
+
+    .auth-footer {
+      text-align: center;
+      margin-top: 25px;
+      padding-top: 15px;
+      border-top: 1px solid #e2e8f0;
+      color: #64748b;
+
+      a {
+        color: #0284c7;
+        font-weight: 600;
+        text-decoration: none;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}
+
+/* ===== OVERRIDE SEMANTIC UI INPUTS & BUTTONS ===== */
+.ui.input {
+  input {
+    background-color: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    padding: 12px 14px !important;
+    font-size: 14px !important;
+    transition: all 0.2s ease-in-out !important;
+
+    &:focus {
+      background-color: #ffffff !important;
+      border-color: #0284c7 !important;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15) !important;
+    }
+  }
+}
+
+.ui.primary.button {
+  background-color: #0284c7 !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  padding: 12px 20px !important;
+  transition: background-color 0.2s ease !important;
+
+  &:hover {
+    background-color: #0369a1 !important;
+  }
+}
+
+/* ===== ADMIN LAYOUT & DASHBOARD ===== */
+.admin-layout {
+  min-height: 100vh;
+  background-color: #f1f5f9;
+
+  .admin-nav {
+    background-color: #0f172a !important;
+    border-radius: 0 !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+
+    .brand-logo {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .user-greeting {
+      color: #94a3b8 !important;
+
+      strong {
+        color: #ffffff;
+      }
+    }
+  }
+
+  .admin-content {
+    padding-top: 90px;
+    padding-bottom: 50px;
+  }
+}
+
+.dashboard-page {
+  .welcome-banner {
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    padding: 24px !important;
+    margin-bottom: 24px !important;
+    border-left: 6px solid #0284c7 !important;
+
+    h1 {
+      margin-bottom: 5px;
+      color: #0f172a;
+    }
+  }
+
+  .dashboard-card {
+    border-radius: 12px !important;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    .header {
+      color: #1e293b !important;
+      font-size: 18px !important;
+    }
+
+    .advice-quote {
+      font-style: italic;
+      color: #334155;
+      border-left: 4px solid #f59e0b;
+      margin: 15px 0;
+      padding: 10px 15px;
+      background-color: #fef3c7;
+      border-radius: 0 8px 8px 0;
+
+      .advice-id {
+        display: block;
+        margin-top: 6px;
+        font-size: 12px;
+        color: #92400e;
+        font-weight: 600;
+        font-style: normal;
+      }
+    }
+
+    .soap-info {
+      background-color: #faf5ff;
+      border-left: 4px solid #9333ea;
+      padding: 12px;
+      border-radius: 0 8px 8px 0;
+
+      p {
+        margin-bottom: 6px;
+        color: #4a044e;
+      }
+    }
+  }
+}
+
+/* ===== 404 PAGE ===== */
+.error-404-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+
+  h1 {
+    margin-top: 20px !important;
+  }
+}
+

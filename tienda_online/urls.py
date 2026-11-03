@@ -30,6 +30,8 @@ urlpatterns = [
     # API de productos y categorías
     path('api/', include('products.urls')),
     path('api/', include('users.urls')),
+    path('api/v1/', include('users.urls')),
+    path('api/v1/', include('products.urls')),
 
     # Autenticación JWT existente
     path(

@@ -1,0 +1,16 @@
+const TOKEN_KEY = import.meta.env.VITE_LOCAL_STORAGE_ITEM_NAME || 'token';
+
+export function setToken(token) {
+  if (token) {
+    window.localStorage.setItem(TOKEN_KEY, token);
+  }
+}
+
+export function getToken() {
+  return window.localStorage.getItem(TOKEN_KEY);
+}
+
+export function removeToken() {
+  window.localStorage.removeItem(TOKEN_KEY);
+}
+

@@ -73,16 +73,11 @@ class UserSerializer(serializers.ModelSerializer):
         return user
 
     def update(self, instance, validated_data):
-        # Corrección de seguridad del manual:
-        # 1. Extraemos password solo si fue enviado explícitamente.
         password = validated_data.pop('password', None)
 
-        # 2. Actualizamos el resto de los campos regulares (nombre, email, telefono, etc.)
         for attr, value in validated_data.items():
             setattr(instance, attr, value)
 
-        # 3. Solo si se proporcionó una contraseña nueva y no vacía, se actualiza mediante hash.
-        # Si no se envió 'password', la contraseña existente del usuario permanece intacta.
         if password:
             instance.set_password(password)
 
@@ -91,7 +86,6 @@ class UserSerializer(serializers.ModelSerializer):
 
     def to_representation(self, instance):
         ret = super().to_representation(instance)
-        # Salvaguarda adicional: jamás exponer campos de contraseña
         ret.pop('password', None)
         return ret
 
@@ -118,3 +112,67 @@ class UserProfileSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = fields
 
+
+class RegisterUserSerializer(serializers.ModelSerializer):
+    """
+    Serializer para el registro público de nuevos usuarios (/api/auth/register/).
+    Garantiza:
+    - Validación de contraseña segura (mínimo 8 caracteres).
+    - Almacenamiento con hash seguro de Django.
+    - Contraseña jamás expuesta en la respuesta (write_only).
+    - No otorga privilegios de staff ni superusuario.
+    """
+
+    password = serializers.CharField(
+        write_only=True,
+        required=True,
+        style={'input_type': 'password'},
+        help_text='Contraseña segura de al menos 8 caracteres.'
+    )
+    username = serializers.CharField(
+        write_only=True,
+        required=False,
+        allow_blank=True,
+        help_text='Nombre de usuario opcional (se usa para compatibilidad)'
+    )
+
+    class Meta:
+        model = User
+        fields = [
+            'id',
+            'email',
+            'first_name',
+            'last_name',
+            'telefono',
+            'username',
+            'password',
+        ]
+        read_only_fields = ['id']
+        extra_kwargs = {
+            'password': {'write_only': True},
+        }
+
+    def validate_password(self, value):
+        if len(value) < 8:
+            raise serializers.ValidationError('La contraseña debe tener al menos 8 caracteres.')
+        return value
+
+    def validate_email(self, value):
+        normalized = value.lower()
+        if User.objects.filter(email__iexact=normalized).exists():
+            raise serializers.ValidationError('Ya existe una cuenta con este correo electrónico.')
+        return normalized
+
+    def create(self, validated_data):
+        password = validated_data.pop('password')
+        # Limpieza de campos opcionales para evitar colisiones
+        validated_data.pop('username', None)
+
+        # Forzar que el usuario registrado no tenga privilegios administrativos
+        user = User.objects.create_user(
+            password=password,
+            is_staff=False,
+            is_superuser=False,
+            **validated_data
+        )
+        return user

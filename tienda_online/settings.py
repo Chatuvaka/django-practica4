@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure--bj^7wycpmu9bf97i22v=28byn!u#j(-v%&t3)4iv$2e@d&=#!
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'testserver', '*']
 
 
 # Application definition
@@ -43,6 +43,7 @@ BASE_APPS = [
 THIRD_APPS = [
     'rest_framework',
     'drf_yasg',
+    'corsheaders',
 ]
 
 OWN_APPS = [
@@ -82,9 +83,17 @@ SWAGGER_SETTINGS = {
     'USE_SESSION_AUTH': False,
 }
 
+CORS_ALLOWED_ORIGINS = [
+    'http://localhost:5173',
+    'http://127.0.0.1:5173',
+]
+CORS_ORIGIN_ALLOW_ALL = True
+CORS_ALLOW_CREDENTIALS = True
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
