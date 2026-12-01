@@ -80,7 +80,52 @@ Configuración en `tienda_online/settings.py`:
 
 ---
 
-## 🚀 Instalación y Puesta en Marcha
+## 🐳 Instalación y Ejecución con Docker (Un solo comando)
+
+El proyecto está completamente orquestado con Docker Compose para levantar **MySQL**, **Django (Backend)** y **React + Vite (Frontend)** sin necesidad de instalar Python, Node.js ni MySQL localmente.
+
+### Archivos de Contenedores
+- `Dockerfile`: Imagen del backend Django (Python 3.11 + `default-libmysqlclient-dev` + migraciones automáticas).
+- `frontend/Dockerfile`: Imagen del frontend React + Vite escuchando en `0.0.0.0:5173`.
+- `docker-compose.yml`: Orquestación de los servicios `db`, `backend` y `frontend` con red privada `tienda_network` y volumen persistente `mysql_data`.
+- `.dockerignore` y `frontend/.dockerignore`: Exclusión de archivos temporales y dependencias locales.
+
+### Pasos para Ejecutar con Docker
+
+1. **Clonar el repositorio:**
+   ```bash
+   git clone https://github.com/Chatuvaka/django-practica4.git
+   cd django-project
+   ```
+
+2. **Configurar las variables de entorno:**
+   ```bash
+   cp .env.example .env
+   ```
+   *(Edita `.env` si deseas cambiar contraseñas de MySQL o claves de Django).*
+
+3. **Construir y levantar todos los contenedores:**
+   ```bash
+   docker compose up -d --build
+   ```
+
+4. **Verificar que los 3 contenedores estén corriendo:**
+   ```bash
+   docker ps
+   ```
+
+5. **Acceder a la aplicación:**
+   - **Frontend (React):** http://localhost:5173
+   - **Backend (Swagger API):** http://localhost:8000 (y http://localhost:8000/swagger/)
+
+6. **Detener los contenedores conservando los datos (Volumen MySQL):**
+   ```bash
+   docker compose down
+   ```
+
+---
+
+## 🚀 Instalación Manual (Sin Docker)
 
 ### 1. Clonar el repositorio
 

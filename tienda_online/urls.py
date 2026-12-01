@@ -1,4 +1,3 @@
-
 from django.contrib import admin
 from django.urls import path, include
 
@@ -46,6 +45,11 @@ urlpatterns = [
     ),
 
     # Documentación Swagger y ReDoc
+    path(
+        '',
+        schema_view.with_ui('swagger', cache_timeout=0),
+        name='schema-swagger-root',
+    ),
     path(
         'swagger/',
         schema_view.with_ui('swagger', cache_timeout=0),

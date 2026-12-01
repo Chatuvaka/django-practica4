@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-ssr/
+.vite/
+.env
+.env.local
+*.log
+.git/
+take_screenshots.cjs
+generate_pdf.cjs

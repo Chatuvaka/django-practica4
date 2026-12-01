@@ -1,0 +1,31 @@
+# Entornos virtuales y Python
+venv/
+env/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+db.sqlite3
+
+# Frontend (se construye en su propio contenedor)
+frontend/
+node_modules/
+
+# Git y editor
+.git/
+.gitignore
+.idea/
+.vscode/
+
+# Variables de entorno y archivos sensibles
+.env
+.env.*
+!.env.example
+
+# Documentación y capturas
+capturas/
+*.pdf
+*.html
+*.md
+*.log
